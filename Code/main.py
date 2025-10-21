@@ -17,6 +17,7 @@ import nltk
 
 nltk.download('cmudict')
 nltk.download('stopwords')
+nltk.download('punkt_tab')
 
 style.use("ggplot")
 cmuDictionary = None
@@ -499,7 +500,7 @@ def Analysis(vector, K=2):
     components = (pca.fit_transform(x))
     # Applying kmeans algorithm for finding centroids
 
-    kmeans = KMeans(n_clusters=K, n_jobs=-1)
+    kmeans = KMeans(n_clusters=K, random_state=42)
     kmeans.fit_transform(components)
     print("labels: ", kmeans.labels_)
     centers = kmeans.cluster_centers_
